@@ -1,0 +1,59 @@
+{
+  "users": {
+    "prasanna": {
+      "username": "PRASANNA",
+      "passwordHash": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
+      "avatar": "avatar2",
+      "createdAt": "2026-06-27T16:08:53.962Z"
+    },
+    "monika": {
+      "username": "MONIKA",
+      "passwordHash": "f8638b979b2f4f793ddb6dbd197e0ee25a7a6ea32b0ae22f5e3c5d119d839e75",
+      "avatar": "avatar1",
+      "createdAt": "2026-06-27T16:09:36.151Z"
+    }
+  },
+  "rooms": [
+    {
+      "id": "general",
+      "name": "General Chat",
+      "createdBy": "system"
+    },
+    {
+      "id": "gaming",
+      "name": "Gaming Lounge",
+      "createdBy": "system"
+    },
+    {
+      "id": "dev",
+      "name": "Coding & Tech",
+      "createdBy": "system"
+    }
+  ],
+  "messages": [
+    {
+      "id": "wdgfnh9z0",
+      "sender": "MONIKA",
+      "recipient": "general",
+      "isPrivate": false,
+      "type": "text",
+      "content": "hi",
+      "fileName": null,
+      "fileType": null,
+      "fileSize": null,
+      "timestamp": "2026-06-27T16:19:31.383Z"
+    },
+    {
+      "id": "j8sy0zcie",
+      "sender": "PRASANNA",
+      "recipient": "general",
+      "isPrivate": false,
+      "type": "text",
+      "content": "hlo",
+      "fileName": null,
+      "fileType": null,
+      "fileSize": null,
+      "timestamp": "2026-06-27T16:19:41.252Z"
+    }
+  ]
+}

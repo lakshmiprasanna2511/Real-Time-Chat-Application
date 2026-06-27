@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AetherChat - Premium Real-Time Messenger</title>
+  <!-- Google Fonts: Outfit for modern typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Material Symbols for beautiful icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background decorative glows -->
+  <div class="glow-bg">
+    <div class="glow-circle glow-1"></div>
+    <div class="glow-circle glow-2"></div>
+  </div>
+
+  <!-- AUTH SCREEN -->
+  <div id="auth-screen" class="auth-container">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="logo-area">
+          <span class="material-symbols-rounded logo-icon">blur_on</span>
+          <h1>AetherChat</h1>
+        </div>
+        <p class="auth-subtitle">Step into a seamless real-time messaging universe</p>
+      </div>
+
+      <!-- Tab Selectors -->
+      <div class="auth-tabs">
+        <button id="tab-login" class="auth-tab active">Sign In</button>
+        <button id="tab-register" class="auth-tab">Create Account</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="auth-form active">
+        <div class="form-group">
+          <label for="login-username">Username</label>
+          <div class="input-wrapper">
+            <span class="material-symbols-rounded input-icon">person</span>
+            <input type="text" id="login-username" placeholder="Enter your username" required autocomplete="username">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <div class="input-wrapper">
+            <span class="material-symbols-rounded input-icon">lock</span>
+            <input type="password" id="login-password" placeholder="Enter your password" required autocomplete="current-password">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">
+          <span>Authenticate</span>
+          <span class="material-symbols-rounded">login</span>
+        </button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="auth-form">
+        <div class="form-group">
+          <label for="register-username">Username</label>
+          <div class="input-wrapper">
+            <span class="material-symbols-rounded input-icon">person</span>
+            <input type="text" id="register-username" placeholder="Choose a username" required autocomplete="username">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="register-password">Password</label>
+          <div class="input-wrapper">
+            <span class="material-symbols-rounded input-icon">lock</span>
+            <input type="password" id="register-password" placeholder="Choose a password" required autocomplete="new-password">
+          </div>
+        </div>
+        
+        <!-- Avatar Selection -->
+        <div class="form-group">
+          <label>Select Avatar</label>
+          <div class="avatar-grid">
+            <label class="avatar-option">
+              <input type="radio" name="avatar-select" value="avatar1" checked>
+              <div class="avatar-wrapper avatar-1">
+                <span class="material-symbols-rounded">sentiment_satisfied</span>
+              </div>
+            </label>
+            <label class="avatar-option">
+              <input type="radio" name="avatar-select" value="avatar2">
+              <div class="avatar-wrapper avatar-2">
+                <span class="material-symbols-rounded">sentiment_very_satisfied</span>
+              </div>
+            </label>
+            <label class="avatar-option">
+              <input type="radio" name="avatar-select" value="avatar3">
+              <div class="avatar-wrapper avatar-3">
+                <span class="material-symbols-rounded">support_agent</span>
+              </div>
+            </label>
+            <label class="avatar-option">
+              <input type="radio" name="avatar-select" value="avatar4">
+              <div class="avatar-wrapper avatar-4">
+                <span class="material-symbols-rounded">sports_esports</span>
+              </div>
+            </label>
+            <label class="avatar-option">
+              <input type="radio" name="avatar-select" value="avatar5">
+              <div class="avatar-wrapper avatar-5">
+                <span class="material-symbols-rounded">palette</span>
+              </div>
+            </label>
+            <label class="avatar-option">
+              <input type="radio" name="avatar-select" value="avatar6">
+              <div class="avatar-wrapper avatar-6">
+                <span class="material-symbols-rounded">rocket_launch</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">
+          <span>Create Account</span>
+          <span class="material-symbols-rounded">person_add</span>
+        </button>
+      </form>
+      
+      <div id="auth-error-msg" class="auth-error-message hidden">
+        <span class="material-symbols-rounded">warning</span>
+        <span id="error-text">An error occurred.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAT INTERFACE SCREEN -->
+  <div id="chat-screen" class="chat-container hidden">
+    
+    <!-- SIDEBAR -->
+    <aside class="chat-sidebar">
+      
+      <!-- Current User Profile Header -->
+      <div class="sidebar-header">
+        <div class="user-profile-widget">
+          <div id="current-user-avatar" class="user-avatar avatar-1">
+            <span class="material-symbols-rounded">sentiment_satisfied</span>
+          </div>
+          <div class="user-info">
+            <h3 id="current-user-name">Username</h3>
+            <!-- Status Dropdown -->
+            <div class="status-selector">
+              <div class="status-indicator online" id="current-status-dot"></div>
+              <select id="status-dropdown">
+                <option value="online">Online</option>
+                <option value="away">Away</option>
+                <option value="dnd">Do Not Disturb</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <button id="btn-logout" class="btn-icon" title="Sign Out">
+          <span class="material-symbols-rounded">logout</span>
+        </button>
+      </div>
+
+      <!-- Scrollable Sidebar Panel Content -->
+      <div class="sidebar-scrollable">
+        
+        <!-- Channels Section -->
+        <section class="sidebar-section">
+          <div class="section-title">
+            <span>Rooms</span>
+            <button id="btn-add-room" class="btn-icon-small" title="Create Room">
+              <span class="material-symbols-rounded">add</span>
+            </button>
+          </div>
+          <div id="rooms-list" class="sidebar-list">
+            <!-- Dynamic Room List -->
+          </div>
+        </section>
+
+        <!-- Direct Messages Section -->
+        <section class="sidebar-section">
+          <div class="section-title">
+            <span>Direct Messages</span>
+          </div>
+          <div id="users-list" class="sidebar-list">
+            <!-- Dynamic Active Users List -->
+          </div>
+        </section>
+
+      </div>
+    </aside>
+
+    <!-- CHAT MAIN WORKSPACE -->
+    <main class="chat-main">
+      
+      <!-- WELCOME STATE (When nothing selected) -->
+      <div id="welcome-pane" class="chat-pane-empty">
+        <div class="welcome-card">
+          <span class="material-symbols-rounded welcome-icon">forum</span>
+          <h2>Welcome to AetherChat</h2>
+          <p>Select a room or initiate a direct message from the sidebar to begin communicating instantly.</p>
+        </div>
+      </div>
+
+      <!-- ACTIVE CHAT VIEW -->
+      <div id="chat-pane" class="chat-pane-active hidden">
+        
+        <!-- Chat Header -->
+        <header class="chat-header">
+          <div class="chat-header-info">
+            <div id="chat-header-avatar" class="chat-avatar-circle">
+              <!-- Set dynamically -->
+            </div>
+            <div class="chat-title-wrapper">
+              <h2 id="chat-header-title">Room or Username</h2>
+              <span id="chat-header-subtext" class="chat-header-subtext">Online status or members count</span>
+            </div>
+          </div>
+
+          <!-- Header Actions -->
+          <div class="chat-header-actions">
+            <!-- History Search Input -->
+            <div class="search-box">
+              <span class="material-symbols-rounded search-icon">search</span>
+              <input type="text" id="search-chat-input" placeholder="Search chat history...">
+            </div>
+          </div>
+        </header>
+
+        <!-- Messages Area -->
+        <div id="messages-container" class="messages-container">
+          <!-- Dynamic Message Bubbles -->
+        </div>
+
+        <!-- Chat Input Panel -->
+        <footer class="chat-input-panel">
+          
+          <!-- Typing Indicators overlay -->
+          <div id="typing-indicator-bar" class="typing-indicator-bar hidden">
+            <!-- "Alice is typing..." dynamic markup -->
+          </div>
+
+          <!-- File upload preview area -->
+          <div id="file-preview-banner" class="file-preview-banner hidden">
+            <span class="material-symbols-rounded file-banner-icon">description</span>
+            <div class="file-preview-info">
+              <span id="file-preview-name">file_name.png</span>
+              <span id="file-preview-size">128 KB</span>
+            </div>
+            <button id="btn-cancel-file" class="btn-icon-small">
+              <span class="material-symbols-rounded">close</span>
+            </button>
+          </div>
+
+          <!-- Input Action Bar -->
+          <form id="chat-form" class="chat-input-form">
+            <!-- File trigger button -->
+            <input type="file" id="file-input" class="hidden">
+            <button type="button" id="btn-attach-file" class="btn-input-action" title="Attach file or photo">
+              <span class="material-symbols-rounded">attach_file</span>
+            </button>
+
+            <!-- Text Area -->
+            <div class="text-input-wrapper">
+              <input type="text" id="message-text-input" placeholder="Type a message..." autocomplete="off">
+              <!-- Emoji trigger button -->
+              <button type="button" id="btn-emoji-drawer" class="btn-input-action" title="Emojis">
+                <span class="material-symbols-rounded">mood</span>
+              </button>
+              
+              <!-- Custom simple Emoji Picker Drawer -->
+              <div id="emoji-drawer" class="emoji-drawer hidden">
+                <div class="emoji-list">
+                  <span>😀</span><span>😂</span><span>😊</span><span>😍</span><span>🤔</span>
+                  <span>👍</span><span>🔥</span><span>🎉</span><span>❤️</span><span>✨</span>
+                  <span>🙌</span><span>😎</span><span>👏</span><span>👀</span><span>💯</span>
+                  <span>🚀</span><span>💻</span><span>💡</span><span>🎨</span><span>🍕</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Send button -->
+            <button type="submit" id="btn-send-message" class="btn-send">
+              <span class="material-symbols-rounded">send</span>
+            </button>
+          </form>
+        </footer>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- POPUP DIALOGS -->
+  <!-- Create Room Dialog -->
+  <div id="dialog-overlay" class="dialog-overlay hidden">
+    <div class="dialog-box">
+      <h3>Create New Room</h3>
+      <p>Rooms are shared spaces where multiple members can exchange messages.</p>
+      <div class="form-group">
+        <label for="room-name-input">Room Name</label>
+        <div class="input-wrapper">
+          <span class="material-symbols-rounded input-icon">tag</span>
+          <input type="text" id="room-name-input" placeholder="e.g. gaming-clan" required>
+        </div>
+      </div>
+      <div class="dialog-actions">
+        <button id="btn-dialog-cancel" class="btn btn-secondary">Cancel</button>
+        <button id="btn-dialog-submit" class="btn btn-primary">Create Room</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- WebSockets Client Script (Automatically served by Socket.io library) -->
+  <script src="/socket.io/socket.io.js"></script>
+  <!-- Frontend Javascript Entrypoint -->
+  <script src="app.js"></script>
+</body>
+</html>
