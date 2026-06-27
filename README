@@ -1,0 +1,47 @@
+# AetherChat — Premium Real-Time Messenger
+
+AetherChat is a sleek, premium real-time messaging application built using Node.js, Express, and Socket.io, with a high-fidelity glassmorphic Single Page Application (SPA) frontend designed purely in Vanilla JS and CSS.
+
+---
+
+## 🌟 Key Features
+
+1. **User Authentication**:
+   - Tabbed Login/Register panels.
+   - 6 beautiful built-in avatars with premium gradient themes.
+   - Secure local password hashing using Node's native `crypto` SHA-256.
+
+2. **Real-Time Messaging (Socket.io)**:
+   - Dynamic room creation and join/leave channels.
+   - Private Direct Messaging (DMs) between online users.
+   - Real-time typing indicators with animated jumping dots.
+
+3. **Presence Management**:
+   - Multi-state user presence selection (Online, Away, Do Not Disturb).
+   - Color-coded glowing indicator badges.
+   - Connection debounce to prevent status flashing during page reloads.
+
+4. **Rich Content & Persistence**:
+   - Atomic file-based JSON database (`database.json`) for data integrity.
+   - In-app file attachment sharing (Base64 encoding).
+   - Inline image previews for photo attachments.
+
+5. **Aesthetics & Sound**:
+   - Glassmorphic panels with dark backgrounds and glowing ambient backlights.
+   - Modern Outfit font and Material Symbols.
+   - Synthesized Web Audio API notification chimes (no static audio asset requirements).
+
+---
+
+## 📁 File Structure
+
+```text
+realtime-chat-app/
+├── public/                 # Client-side static assets
+│   ├── index.html          # Main SPA interface layout
+│   ├── style.css           # Premium stylesheet (variables, layouts, animations)
+│   └── app.js              # Client state, DOM events, and WebSocket binding
+├── db.js                   # Lightweight JSON file-based database manager
+├── server.js               # Node.js + Express server & Socket.io coordinator
+├── package.json            # Node.js project manifest & script commands
+└── database.json           # Local storage database (auto-generated)
